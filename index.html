@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>伦敦指南 by Ju</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:   #F5F0E8;
+    --olive:   #8B8B47;
+    --olive-dk:#6B6B35;
+    --pink:    #E8B4A8;
+    --yellow:  #F2C94C;
+    --black:   #2A2A2A;
+    --white:   #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px 28px;
+    background: var(--olive);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-blob {
+    position: absolute;
+    top: -60px; right: -80px;
+    width: 420px; height: 420px;
+    background: var(--pink);
+    border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%;
+    opacity: 0.85;
+    animation: blobmove 8s ease-in-out infinite;
+  }
+
+  @keyframes blobmove {
+    0%, 100% { border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; transform: translate(0,0); }
+    50%       { border-radius: 40% 60% 45% 55% / 60% 40% 50% 50%; transform: translate(-20px, 20px); }
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream);
+    opacity: 0.7;
+    margin-bottom: 16px;
+    position: relative; z-index: 2;
+  }
+
+  .hero h1 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(56px, 14vw, 110px);
+    color: var(--white);
+    line-height: 0.92;
+    position: relative; z-index: 2;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 span {
+    display: block;
+    color: var(--yellow);
+    font-style: normal;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative; z-index: 2;
+  }
+
+  .hero-pill {
+    background: var(--yellow);
+    color: var(--black);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 100px;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-by {
+    font-size: 13px;
+    color: var(--cream);
+    opacity: 0.6;
+  }
+
+  /* ── NAV ─────────────────────────────────────────────── */
+  nav {
+    background: var(--olive-dk);
+    padding: 0 28px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+
+  nav a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 16px 18px;
+    white-space: nowrap;
+    opacity: 0.55;
+    transition: opacity 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover { opacity: 1; }
+
+  /* ── SECTIONS ────────────────────────────────────────── */
+  section {
+    padding: 60px 28px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.45;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: clamp(36px, 9vw, 56px);
+    line-height: 1.0;
+    margin-bottom: 28px;
+  }
+
+  p {
+    font-size: 15.5px;
+    color: #333;
+    margin-bottom: 14px;
+  }
+
+  /* ── COLOR BANDS (full bleed section backgrounds) ──── */
+  .band {
+    background: var(--cream);
+  }
+  .band-olive  { background: var(--olive); color: var(--white); }
+  .band-olive p, .band-olive .section-label { color: rgba(255,255,255,0.8); }
+  .band-olive h2 { color: var(--white); }
+
+  .band-pink   { background: var(--pink); }
+  .band-yellow { background: var(--yellow); }
+  .band-green  { background: var(--olive); color: var(--white); }
+  .band-green p, .band-green .section-label { color: rgba(255,255,255,0.8); }
+  .band-green h2 { color: var(--white); }
+
+  /* ── TRANSPORT CARDS ────────────────────────────────── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 24px 0;
+  }
+
+  @media (max-width: 500px) {
+    .card-grid { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+  }
+  .card-express {
+    background: var(--olive);
+    color: var(--white);
+  }
+  .card-elizabeth {
+    background: var(--pink);
+    color: var(--black);
+  }
+  .card-num {
+    font-size: 48px;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    opacity: 0.2;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: 0.03em;
+  }
+  .card-body {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+  .card-tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  /* ── TIP ROW ────────────────────────────────────────── */
+  .tip-row {
+    display: flex;
+    gap: 10px;
+    margin: 10px 0;
+    align-items: flex-start;
+  }
+  .tip-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .tip-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── INLINE LINK ────────────────────────────────────── */
+  a.link {
+    color: inherit;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+  a.link:hover { opacity: 0.65; }
+
+  /* ── REGION GRID ────────────────────────────────────── */
+  .region-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  @media (max-width: 500px) {
+    .region-grid { grid-template-columns: 1fr; }
+  }
+
+  .region-card {
+    border-radius: 14px;
+    padding: 22px 18px;
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .region-card.west    { background: var(--olive); color: var(--white); }
+  .region-card.north   { background: #C8D5B9; color: var(--black); }
+  .region-card.east    { background: var(--yellow); color: var(--black); }
+  .region-card.south   { background: var(--pink); color: var(--black); }
+
+  .region-dir {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.5;
+    margin-bottom: 6px;
+  }
+  .region-name {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+  .region-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    opacity: 0.8;
+  }
+
+  /* ── PLACE LIST ─────────────────────────────────────── */
+  .place-section-title {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.45;
+    margin: 32px 0 12px;
+  }
+
+  .place-item {
+    display: flex;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    align-items: flex-start;
+  }
+  .band-black .place-item {
+    border-bottom-color: rgba(255,255,255,0.1);
+  }
+
+  .place-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .place-name {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .place-desc {
+    font-size: 13.5px;
+    opacity: 0.7;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .place-desc a {
+    color: inherit;
+    text-underline-offset: 2px;
+  }
+
+  /* ── SHOPPING / EAT TAGS ────────────────────────────── */
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0;
+  }
+  .tag {
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 1.5px solid currentColor;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+  .tag:hover { opacity: 1; }
+
+  /* ── MISC TIPS (footer section) ─────────────────────── */
+  .misc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 24px;
+  }
+  @media (max-width: 500px) {
+    .misc-grid { grid-template-columns: 1fr; }
+  }
+
+  .misc-card {
+    background: rgba(255,255,255,0.45);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .misc-card-icon { font-size: 28px; margin-bottom: 8px; }
+  .misc-card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; color: var(--black); }
+  .misc-card-body { font-size: 13px; color: var(--black); opacity: 0.7; line-height: 1.55; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  .footer {
+    background: var(--yellow);
+    padding: 48px 28px;
+    text-align: center;
+    color: var(--black);
+  }
+  .footer-big {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 52px;
+    color: var(--black);
+    margin-bottom: 8px;
+    line-height: 1;
+  }
+  .footer-sub {
+    font-size: 13px;
+    opacity: 0.55;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── FADE IN ANIMATION ───────────────────────────────── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-tag">A Personal Guide</div>
+  <h1>伦敦<span>London.</span></h1>
+  <div class="hero-meta">
+    <span class="hero-pill">简体中文</span>
+    <span class="hero-by">朋友推荐版 ✦ 真实体验</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#transport">交通</a>
+  <a href="#map">东南西北</a>
+  <a href="#places">去哪里</a>
+  <a href="#shopping">购物与美食</a>
+  <a href="#misc">行前须知</a>
+</nav>
+
+<!-- SECTION 1: TRANSPORT -->
+<div class="band" id="transport">
+  <section>
+    <div class="section-label fade-up">Section 01 — 交通</div>
+    <h2 class="fade-up">从机场<br>进城</h2>
+    <p class="fade-up">从希斯罗（Heathrow）进市区主要有两个选项，两个我都坐过，各有优缺点：</p>
+
+    <div class="card-grid fade-up">
+      <div class="card card-express">
+        <div class="card-num">01</div>
+        <div class="card-title">Heathrow Express</div>
+        <div class="card-body">贵一点，但安静、宽敞、行李放得下——长途飞行完下来真的很享受。车次少所以可能等比较久，但到了 Paddington 就进城了。</div>
+        <div class="card-tag">舒适首选</div>
+      </div>
+      <div class="card card-elizabeth">
+        <div class="card-num">02</div>
+        <div class="card-title">Elizabeth Line</div>
+        <div class="card-body">最多人选这个，新、干净、便宜。就是旅游旺季可能跟很多游客挤在一起，行李多的话会很痛苦。</div>
+        <div class="card-tag">平价热门</div>
+      </div>
+    </div>
+
+    <div class="fade-up">
+      <div class="tip-row">
+        <div class="tip-icon">🗺</div>
+        <div class="tip-text"><strong>必装 App：</strong><a class="link" href="https://citymapper.com" target="_blank">Citymapper</a> — 比 Google Maps 更懂伦敦交通，实时路线、换乘全搞定。</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon">💳</div>
+        <div class="tip-text"><strong>怎么付钱：</strong>Apple Pay 或非接触式信用卡直接碰闸机就好，或者在机场买张 Oyster Card，地铁、公交、火车通用。</div>
+      </div>
+      <div class="tip-row">
+        <div class="tip-icon">🇬🇧</div>
+        <div class="tip-text"><strong>问路小知识：</strong>英国人把地铁叫 <em>Tube</em>，不是 subway 也不是 metro — 记住这个你问路不会被奇怪看。</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 2: NEIGHBORHOODS -->
+<div class="band-olive band" id="map">
+  <section>
+    <div class="section-label fade-up">Section 02 — 地区</div>
+    <h2 class="fade-up">伦敦的<br>东南西北</h2>
+    <p class="fade-up">伦敦很大，但大概分一下方位，你就知道自己在哪种氛围里。</p>
+
+    <div class="region-grid fade-up">
+      <div class="region-card west">
+        <div>
+          <div class="region-dir">West 西边</div>
+          <div class="region-name">高贵典雅</div>
+        </div>
+        <div class="region-desc">比较贵的区域，出没的人也都比较高贵，感觉很安全，就是大家想象中的英国样子。</div>
+      </div>
+      <div class="region-card north">
+        <div>
+          <div class="region-dir">North 北边</div>
+          <div class="region-name">绿意悠闲</div>
+        </div>
+        <div class="region-desc">也是贵区，老钱聚集地，绿地很多，生活节奏慢。贝克汉姆就住这里。</div>
+      </div>
+      <div class="region-card east">
+        <div>
+          <div class="region-dir">East 东边</div>
+          <div class="region-name">年轻有趣</div>
+        </div>
+        <div class="region-desc">有收入的年轻人聚集地，也是我最常走跳的地方。有特色的小店多，还有运河可以散步。</div>
+      </div>
+      <div class="region-card south">
+        <div>
+          <div class="region-dir">South 南边</div>
+          <div class="region-name">河岸漫步</div>
+        </div>
+        <div class="region-desc">最南我一般只会到 Tower Bridge 跟 South Bank，沿泰晤士河走走就够了。</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 3: PLACES -->
+<div class="band" id="places">
+  <section>
+    <div class="section-label fade-up">Section 03 — 去哪里</div>
+    <h2 class="fade-up">我觉得<br>有特色的地方</h2>
+    <p class="fade-up">不是打卡清单，是我真的喜欢或想去的地方。</p>
+
+    <!-- NORTH -->
+    <div class="place-section-title fade-up">🌿 北边 — North</div>
+
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:#C8D5B9;"></div>
+      <div>
+        <div class="place-name">Hampstead Heath</div>
+        <div class="place-desc">城市森林公园，走了心旷神怡，是那种走完整个人都放松掉的地方。</div>
+      </div>
+    </div>
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:#C8D5B9;"></div>
+      <div>
+        <div class="place-name">Primrose Hill</div>
+        <div class="place-desc">制高点，可以俯瞰整个伦敦，日落时分最美。贝克汉姆就住附近。</div>
+      </div>
+    </div>
+
+    <!-- WEST -->
+    <div class="place-section-title fade-up">🏛 西边 — West</div>
+
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--olive);"></div>
+      <div>
+        <div class="place-name"><a class="link" href="https://www.vam.ac.uk" target="_blank">V&A Museum</a></div>
+        <div class="place-desc">装饰艺术与设计博物馆，免费入场，建筑本身就值得来一趟。</div>
+      </div>
+    </div>
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--olive);"></div>
+      <div>
+        <div class="place-name">Holland Park</div>
+        <div class="place-desc">
+          安静优雅的公园。里面有个叫 <a class="link" href="https://www.cosmichouse.com" target="_blank">Cosmic House</a> 的地方，须先登记买票——我没去过但超想去，在愿望清单里放了很久。
+        </div>
+      </div>
+    </div>
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--olive);"></div>
+      <div>
+        <div class="place-name">Knightsbridge</div>
+        <div class="place-desc">逛逛街区，感受一下伦敦顶级的生活品味，哈罗德百货（Harrods）就在这。</div>
+      </div>
+    </div>
+
+    <!-- EAST -->
+    <div class="place-section-title fade-up">🎨 东边 — East</div>
+
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--yellow);"></div>
+      <div>
+        <div class="place-name">Old Street / Shoreditch</div>
+        <div class="place-desc">东伦敦文化核心，涂鸦艺术、独立品牌、咖啡馆全集中在这一带。</div>
+      </div>
+    </div>
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--yellow);"></div>
+      <div>
+        <div class="place-name">Columbia Road Flower Market</div>
+        <div class="place-desc">周日花卉市集，颜色超美氛围超好，早点去比较好逛，太晚人太多。</div>
+      </div>
+    </div>
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--yellow);"></div>
+      <div>
+        <div class="place-name">Angel</div>
+        <div class="place-desc">我以前住这里哈，很有生活感，运河步道很美，附近咖啡馆水平都不低。</div>
+      </div>
+    </div>
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--yellow);"></div>
+      <div>
+        <div class="place-name">Broadway Market → London Fields → Haggerston 沿运河走</div>
+        <div class="place-desc">周六市集人超多超好逛，走累了去 London Fields 草地躺着，再沿运河一路走到 Haggerston，更远可以到 V&A East。</div>
+      </div>
+    </div>
+
+    <!-- SOUTH -->
+    <div class="place-section-title fade-up">🌉 南边 — South</div>
+
+    <div class="place-item fade-up">
+      <div class="place-dot" style="background:var(--pink);"></div>
+      <div>
+        <div class="place-name">Tower Bridge + South Bank</div>
+        <div class="place-desc">沿泰晤士河南岸走走，经过泰特现代艺术馆、莎士比亚剧场，随便逛逛都很有感觉。</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 4: SHOPPING & EAT -->
+<div class="band-yellow band" id="shopping">
+  <section>
+    <div class="section-label fade-up">Section 04 — 购物与美食</div>
+    <h2 class="fade-up">吃什么<br>买什么</h2>
+
+    <p class="fade-up">购物的话我会去 <strong>Covent Garden</strong>，因为是室外逛起来比较舒服，店的种类也很齐全，逛累了走过去就是 Chinatown 可以吃中餐，或者 <strong>Regent Street</strong> 一带也很好逛。</p>
+
+    <p class="fade-up">特别提一下 <strong>Liberty</strong>——厕所在地下室男鞋区，非常方便，记住了哈。逛累了可以去旁边的 <strong>Arket</strong> 咖啡厅坐一下。</p>
+
+    <div class="place-section-title fade-up" style="opacity:0.5;">🛍 购物</div>
+    <div class="tag-row fade-up">
+      <span class="tag">Covent Garden</span>
+      <span class="tag">Regent Street</span>
+      <span class="tag">Liberty London</span>
+      <span class="tag">Knightsbridge</span>
+    </div>
+
+    <div class="place-section-title fade-up" style="opacity:0.5;">🏛 博物馆</div>
+    <p class="fade-up">博物馆我会去 <strong>V&A</strong> 跟 <strong>National Portrait Gallery</strong>，其他的参考 <a class="link" href="https://www.timeout.com/london" target="_blank">Time Out London</a> 就好，上面会有近期展览跟活动资讯。</p>
+
+    <div class="place-section-title fade-up" style="opacity:0.5;">🛒 市集</div>
+    <div class="tag-row fade-up">
+      <span class="tag">Borough Market — 吃为主，也有小店</span>
+      <span class="tag">Broadway Market — 吃喝逛一起</span>
+    </div>
+
+    <div class="place-section-title fade-up" style="opacity:0.5;">☕ 咖啡</div>
+    <div class="tag-row fade-up">
+      <span class="tag"><a class="link" href="https://www.monmouthcoffee.co.uk" target="_blank">Monmouth</a></span>
+      <span class="tag">Pophams</span>
+      <span class="tag">Ozone</span>
+    </div>
+
+    <div class="place-section-title fade-up" style="opacity:0.5;">🍽 吃饭</div>
+    <div class="fade-up">
+      <div class="place-item" style="border-bottom-color:rgba(0,0,0,0.1);">
+        <div class="place-dot" style="background:var(--olive);"></div>
+        <div>
+          <div class="place-name">Sabor</div>
+          <div class="place-desc">西班牙海鲜，超好吃，建议提前订位。</div>
+        </div>
+      </div>
+      <div class="place-item" style="border-bottom-color:rgba(0,0,0,0.1);">
+        <div class="place-dot" style="background:var(--olive);"></div>
+        <div>
+          <div class="place-name"><a class="link" href="https://noblerot.co.uk" target="_blank">Noble Rot</a> — Lamb's Conduit</div>
+          <div class="place-desc">很有感觉的餐厅，食物和红酒都不错，环境也很好。</div>
+        </div>
+      </div>
+      <div class="place-item" style="border-bottom-color:rgba(0,0,0,0.1);">
+        <div class="place-dot" style="background:var(--olive);"></div>
+        <div>
+          <div class="place-name">Brat x Climpson's Arch</div>
+          <div class="place-desc">炭火直烧料理，食材很好，风格粗犷，吃完会记得很久的那种。</div>
+        </div>
+      </div>
+      <div class="place-item" style="border-bottom-color:rgba(0,0,0,0.1);">
+        <div class="place-dot" style="background:var(--olive);"></div>
+        <div>
+          <div class="place-name"><a class="link" href="https://manteca.co.uk" target="_blank">Manteca</a></div>
+          <div class="place-desc">意大利风格的鼻对尾料理，自制意面超厉害，氛围也很好，东伦敦的热门选项。</div>
+        </div>
+      </div>
+      <div class="place-item" style="border-bottom-color:rgba(0,0,0,0.1);">
+        <div class="place-dot" style="background:var(--olive);"></div>
+        <div>
+          <div class="place-name">Sunday Roast 🍖</div>
+          <div class="place-desc">周日必吃。随便走进一家看得顺眼的 Pub 就好，几乎每家周日都有，份量通常巨大，是很正统的英国体验。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SECTION 5: MISC TIPS -->
+<div class="band-pink band" id="misc">
+  <section>
+    <div class="section-label fade-up">Section 05 — 行前须知</div>
+    <h2 class="fade-up">出发前<br>记一下</h2>
+    <p class="fade-up">这些都是我觉得很实用、但没人跟你说你就会踩坑的事。</p>
+
+    <div class="misc-grid fade-up">
+      <div class="misc-card">
+        <div class="misc-card-icon">☂️</div>
+        <div class="misc-card-title">出门必带伞</div>
+        <div class="misc-card-body">伦敦随时会下雨，不是在下就是在要下的路上。折叠伞放包包里不要拿出来。</div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-card-icon">👟</div>
+        <div class="misc-card-title">好穿的鞋很重要</div>
+        <div class="misc-card-body">会狂走路，真的，一天一万五千步起跳。好消息是：会变瘦。</div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-card-icon">💳</div>
+        <div class="misc-card-title">以卡为主</div>
+        <div class="misc-card-body">Apple Pay、信用卡、借记卡都行。有些地方不收现金，别只带现金出门。</div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-card-icon">🧥</div>
+        <div class="misc-card-title">早晚温差大</div>
+        <div class="misc-card-body">白天可能晒，晚上会冷，穿脱方便的叠穿搭配最实用。</div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-card-icon">🚻</div>
+        <div class="misc-card-title">找厕所去 Pret</div>
+        <div class="misc-card-body">Pret a Manger 到处都是，理论上要消费才给密码，但大家都会互相帮助扶着门——进去就好了哈。另外博物馆也是找厕所的好选择。</div>
+      </div>
+      <div class="misc-card">
+        <div class="misc-card-icon">🗺</div>
+        <div class="misc-card-title">下载 Citymapper</div>
+        <div class="misc-card-body">出发前装好，比谷歌地图懂伦敦，会帮你规划最精准的换乘路线。</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-big">Have fun.</div>
+  <div class="footer-sub">伦敦等你来 🇬🇧 — 朋友推荐版</div>
+</div>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
